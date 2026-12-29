@@ -5,29 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>튜터 선발 및 시간표 편성 프로그램 소개</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--ink:#1D3353;--sub:#506682;--line:#D3E2F1;--sky:#E3F1FD;--sky2:#BBDDF7;--blue:#2468B0;--soft:#F5FAFE;--peach:#FFE9DA;--ok:#1F7350;--okbg:#DFF3E8;--wait:#8A5210;--waitbg:#FFF0D6}
+:root{color-scheme:light;--ink:#173362;--sub:#4A5B78;--line:#CFE2F4;--sky:#E4F0FB;--sky2:#A9D2F2;--blue:#3A6FD8;--soft:#F7FAFD;--ok:#1F7350;--okbg:#DFF3E8;--wait:#8A5210;--waitbg:#FFF0D6}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .w{max-width:760px;margin:0 auto;padding-inline:20px}
-header{background:linear-gradient(180deg,#CDE7FB 0%,#E9F4FD 62%,#FFF1E6 100%);padding:44px 0 40px;text-align:center}
-.tag{display:inline-block;margin:0;font-size:12px;font-weight:600;color:var(--sub);background:rgba(255,255,255,.75);border-radius:99px;padding:3px 11px}
-h1{font:400 clamp(30px,8.4vw,46px)/1.22 Jua,"Pretendard Variable","Noto Sans KR",sans-serif;margin:14px 0 12px;text-wrap:balance}
-.lead{margin:0 auto;max-width:40em;font-size:17px;text-wrap:balance;color:#34506F}
-main{padding:36px 0 16px}
-h2{font-size:21px;line-height:1.35;margin:0 0 6px}
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,#7FC0EF 0%,#A2D0F2 52%,#C8DFF2 100%);padding:34px 0 38px;text-align:center}
+.tag{display:inline-flex;align-items:center;margin:14px 0 0;font-size:12px;font-weight:600;color:#33486B;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:99px;padding:3px 12px}
+h1{font:700 clamp(31px,8.8vw,50px)/1.2 sans-serif;margin:8px 0 0;color:var(--ink)}
+.t{display:inline-block;height:1em;vertical-align:middle;fill:currentColor;margin:.1em .1em}
+.lead{margin:12px auto 0;max-width:40em;font-size:15px;line-height:1.5;letter-spacing:-.01em;color:#223C66;text-wrap:balance}
+main{padding:40px 0 8px}
+h2{font-size:21px;line-height:1.35;margin:0}
 .step{margin:0 0 44px}
-.step>p{margin:0 0 14px;color:var(--sub)}
-.no{color:var(--blue);margin-right:6px;font-variant-numeric:tabular-nums}
-.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
-.bar{display:flex;gap:6px;align-items:center;background:var(--sky);padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--sub)}
-.bar i{width:9px;height:9px;border-radius:50%;background:var(--sky2)}
-.bar span{margin-left:6px}
-.in{padding:16px}
+.step>p{margin:8px 0 14px;color:var(--sub)}
+.no{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:15px;background:var(--sky);color:var(--blue)}
+.shot{border:2px dashed #A6D0F0;border-radius:26px;overflow:hidden;background:#EEF4FB}
+.in{padding:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.drop{border:2px dashed #9CC6E8;border-radius:12px;background:#fff;text-align:center;padding:20px 8px;font-weight:700}
+.drop{border-radius:18px;background:#fff;text-align:center;padding:18px 8px;font-weight:700}
 .drop small{display:block;font-weight:500;color:var(--ok);margin-top:4px;font-size:13px}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
@@ -36,42 +33,62 @@ th{background:var(--sky);font-weight:700}
 .b{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .ok{color:var(--ok);background:var(--okbg)}.wait{color:var(--wait);background:var(--waitbg)}
 .set{margin:0 0 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
-.file{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.4}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 16px;font-weight:700;line-height:1.4}
 .file+.file{margin-top:10px}
 .file b{flex:none;background:var(--okbg);color:var(--ok);border-radius:7px;padding:5px 7px;font-size:12px}
 .file small{display:block;font-weight:500;color:var(--sub);font-size:13.5px}
-.safe{background:var(--peach);border-radius:16px;padding:22px 20px;margin:0 0 40px}
+.safe{position:relative;background:#fff;border-radius:26px;padding:26px 20px 24px;box-shadow:0 14px 34px -22px rgba(150,96,50,.45)}
+.safe h2{margin-bottom:6px;text-align:center;text-wrap:balance}
 .safe ul{margin:8px 0 0;padding-left:20px}.safe li+li{margin-top:5px}
-footer{border-top:1px solid var(--line);padding:20px 0 34px;text-align:center;font-size:13px;color:var(--sub)}
+footer{padding:22px 0 34px;text-align:center;font-size:13px;color:var(--sub)}
 footer p{margin:0 0 4px}
+.brand{margin:0;font-size:14px;font-weight:700;letter-spacing:.02em;color:#20457F}
+.step h2{display:flex;align-items:center;gap:12px}
+.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.drop .ic{display:block;margin:0 auto 6px;color:var(--blue);width:28px;height:28px}
+table{border-radius:14px;overflow:hidden}
+.pc{position:absolute;fill:rgba(255,255,255,.3);stroke:#fff;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.pc .f{fill:#fff;stroke:none}.pc .c{fill:#F7B9B5;stroke:none}.pc .n{fill:none}
+.p1{left:max(14px,calc(50% - 545px));top:22px;width:104px}.p2{right:max(14px,calc(50% - 545px));top:22px;width:110px}
+.way{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 8;opacity:.75}
+header .w{position:relative}
+.end{position:relative;overflow:hidden;margin-top:0;background:linear-gradient(180deg,#fff 0%,#FFF1E5 38%,#FCEADB 100%);padding-top:22px}
+.p3{right:max(16px,calc(50% - 470px));bottom:18px;width:66px;fill:rgba(255,255,255,.28)}
+.lock{display:block;margin:0 auto 6px;color:var(--blue);width:28px;height:28px}
+@media(max-width:820px){header{padding-top:104px}.p1{left:50%;margin-left:-112px;top:20px;width:82px}.p2{right:50%;margin-right:-116px;top:22px;width:88px}.p3{width:50px;right:auto;left:50%;margin-left:-25px;bottom:16px}.way{height:120px}.end footer{padding-bottom:92px}}
 </style>
 </head>
 <body>
-<header><div class="w">
+<header>
+<svg class="way" viewBox="0 0 1100 230" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 158C150 128 260 150 400 164S700 108 860 100S1040 112 1100 126"/></svg>
+<svg class="pc p1" viewBox="0 0 104 100" aria-hidden="true"><g transform="rotate(-6 52 48)"><path d="M43 74h20l4 12H39z"/><rect x="26" y="84" width="54" height="12" rx="6"/><rect x="5" y="6" width="94" height="68" rx="21"/><rect x="15" y="16" width="74" height="48" rx="14"/><circle class="f" cx="40" cy="36" r="3.3"/><circle class="f" cx="64" cy="36" r="3.3"/><path class="n" d="M47 41q5 5 10 0"/><ellipse class="c" cx="32" cy="43" rx="4.4" ry="3"/><ellipse class="c" cx="72" cy="43" rx="4.4" ry="3"/></g></svg>
+<svg class="pc p2" viewBox="0 0 110 92" aria-hidden="true"><g transform="rotate(6 55 46)"><rect x="18" y="5" width="74" height="57" rx="18"/><rect x="26" y="13" width="58" height="40" rx="12"/><circle class="f" cx="43" cy="29" r="3.3"/><path class="n" d="M63 30q4-5 8 0"/><path class="n" d="M50 34q5 5 10 0"/><ellipse class="c" cx="35" cy="36" rx="4.4" ry="3"/><ellipse class="c" cx="75" cy="36" rx="4.4" ry="3"/><rect x="4" y="60" width="102" height="21" rx="10.500"/><path class="n" d="M45 70h20"/></g></svg>
+<div class="w">
+<p class="brand">SEOULTECH</p>
+<h1 aria-label="튜터 선발 및 시간표 편성 프로그램"><svg class="t" viewBox="0 0 4972 1000" style="width:4.972em" aria-hidden="true"><path d="M832 196Q832 225 817 238Q802 252 773 252H275V280H826V379Q826 408 811 422Q796 435 767 435H275V463H844V561Q844 590 829 604Q814 617 785 617H132Q103 617 88 604Q73 590 73 561V96H832ZM731 800V943Q731 973 708 993Q684 1013 652 1013H528V800H411V943Q411 973 388 993Q364 1013 332 1013H208V800H88Q56 800 40 786Q24 771 24 739V646H882V739Q882 771 866 786Q850 800 818 800ZM1175 607V857H1309Q1342 857 1394 849Q1445 841 1490 825V981Q1447 997 1398 1004Q1349 1012 1296 1012H1042Q1008 1012 990 994Q972 977 972 943V99H1427V199Q1427 228 1412 242Q1397 255 1368 255H1175V454H1410V551Q1410 580 1396 594Q1381 607 1352 607ZM1727 886Q1727 941 1690 978Q1652 1016 1597 1016H1524V591H1500Q1475 591 1459 576Q1443 560 1443 535V430H1524V97H1727ZM2350 511Q2319 568 2232 607Q2144 646 2071 647V483Q2134 476 2190 418Q2245 360 2245 216V96H2452V216Q2452 360 2506 418Q2560 476 2624 483V647Q2551 646 2465 607Q2379 568 2350 511ZM2866 672Q2866 703 2845 722Q2824 740 2789 740H2663V384H2583Q2558 384 2542 368Q2526 353 2526 328V230H2663V97H2866ZM2217 1016Q2186 1016 2168 1000Q2151 983 2151 953V670H2355V860H2869V953Q2869 983 2851 1000Q2833 1016 2802 1016ZM3182 385H3272V316H3182ZM3182 99V161H3272V99H3474V485Q3474 514 3460 527Q3445 540 3416 540H3037Q3008 540 2994 527Q2979 514 2979 485V99ZM3719 235H3851V349Q3851 380 3832 394Q3814 408 3781 408H3719V472Q3719 503 3698 522Q3677 540 3642 540H3516V97H3719ZM3720 801Q3720 830 3706 842Q3693 854 3664 854H3198V881H3728V960Q3728 989 3713 1002Q3698 1016 3669 1016H3054Q3025 1016 3010 1002Q2995 989 2995 960V726H3516V700H3049Q3020 700 3006 688Q2993 676 2993 647V566H3720ZM4342 383H4429V255H4342ZM4138 99H4632V484Q4632 513 4618 526Q4603 539 4574 539H4196Q4167 539 4152 526Q4138 513 4138 484ZM4904 506Q4904 537 4883 556Q4862 574 4827 574H4701V97H4904ZM4543 893Q4499 943 4397 982Q4295 1021 4170 1021V868Q4274 868 4357 826Q4395 808 4415 782H4236Q4207 782 4192 769Q4178 756 4178 727V630H4441V558H4646V630H4904V727Q4904 756 4890 769Q4875 782 4846 782H4671Q4692 808 4728 826Q4811 868 4915 868V1021Q4790 1021 4688 982Q4587 943 4543 893Z"/></svg> <svg class="t" viewBox="0 0 8556 1000" style="width:8.556em" aria-hidden="true"><path d="M306 858Q280 915 192 963Q105 1011 32 1012V848Q95 837 148 772Q200 706 200 562V98H409V562Q409 706 458 772Q508 837 572 848V1012Q499 1011 416 963Q332 915 306 858ZM824 886Q824 941 786 978Q749 1016 694 1016H621V97H824ZM1002 254Q978 254 960 238Q941 221 941 192L940 99H1448V255Q1448 424 1328 536Q1207 649 941 649V492Q1087 492 1162 436Q1236 381 1236 308V254ZM1681 293H1813V407Q1813 438 1794 452Q1776 466 1743 466H1681V693Q1681 724 1660 742Q1639 761 1604 761H1478V97H1681ZM1033 1016Q1002 1016 984 1000Q967 983 967 953V670H1171V860H1685V953Q1685 983 1667 1000Q1649 1016 1618 1016ZM2633 100V200Q2633 229 2618 242Q2604 255 2575 255H1910Q1881 255 1866 242Q1852 229 1852 200V100ZM1903 662Q1874 662 1860 649Q1845 636 1845 607V508H1970L1961 285H2164L2173 508H2331L2341 285H2543L2533 508H2642V607Q2642 636 2628 649Q2613 662 2584 662ZM1985 858 1974 686H2174L2185 858H2322L2332 686H2532L2522 858H2671V939Q2671 973 2649 993Q2627 1013 2592 1013H1898Q1864 1013 1842 993Q1819 973 1819 939V858ZM2968 485H3026L3017 255Q2997 253 2986 243Q2973 231 2973 202V99H3509V202V207H3559V97H3762V667Q3762 698 3741 716Q3720 735 3685 735H3559V498H3542Q3537 498 3532 498V626Q3511 633 3475 636Q3439 640 3419 640H3026Q2997 640 2982 627Q2968 614 2968 585ZM3113 1016Q3082 1016 3064 1000Q3047 983 3047 953V670H3251V860H3765V953Q3765 983 3747 1000Q3729 1016 3698 1016ZM3559 368V335H3542Q3517 335 3501 320Q3485 304 3485 279V250Q3474 255 3458 255L3450 485Q3473 485 3496 484H3502L3501 483Q3485 467 3485 442V368ZM3256 485 3262 255H3214L3221 485ZM4142 467Q4111 524 4024 563Q3936 602 3863 603V439Q3926 432 3982 374Q4037 316 4037 172V96H4244V172Q4244 316 4296 374Q4349 432 4413 439V603Q4340 602 4256 563Q4171 524 4142 467ZM4658 534Q4658 565 4637 584Q4616 602 4581 602H4455V365H4382Q4357 365 4341 350Q4325 334 4325 309V211H4455V97H4658ZM4465 817Q4465 801 4456 791Q4447 781 4415 781H4165Q4134 781 4124 791Q4115 801 4115 817V824Q4115 840 4124 850Q4134 860 4165 860H4415Q4447 860 4456 850Q4465 840 4465 824ZM4669 875Q4669 945 4622 982Q4574 1020 4503 1020H4077Q4007 1020 3959 982Q3911 945 3911 875V769Q3911 699 3959 662Q4007 624 4077 624H4503Q4574 624 4622 662Q4669 699 4669 769ZM5813 100V200Q5813 229 5798 242Q5784 255 5755 255H5090Q5061 255 5046 242Q5032 229 5032 200V100ZM5083 686Q5054 686 5040 673Q5025 660 5025 631V532H5150L5141 285H5344L5353 532H5511L5521 285H5723L5713 532H5822V631Q5822 660 5808 673Q5793 686 5764 686ZM5851 858V939Q5851 973 5829 993Q5807 1013 5772 1013H5078Q5044 1013 5022 993Q4999 973 4999 939V858ZM6693 427Q6693 456 6680 468Q6666 480 6637 480H6145V550H6713V648Q6713 677 6698 690Q6683 704 6654 704H6001Q5972 704 5957 690Q5942 677 5942 648V325H6489V256H5996Q5967 256 5954 244Q5940 232 5940 203V100H6693ZM6232 858V735H6436V858H6747V939Q6747 973 6725 993Q6703 1013 6668 1013H5974Q5940 1013 5918 993Q5895 973 5895 939V858ZM6894 256Q6870 256 6852 240Q6833 223 6833 194V100H7597V557Q7597 663 7590 710Q7582 757 7553 819H7357Q7379 769 7386 708Q7393 647 7393 565V256ZM7643 858V939Q7643 973 7621 993Q7599 1013 7564 1013H6870Q6836 1013 6814 993Q6791 973 6791 939V858ZM8520 564Q8520 592 8496 611Q8473 630 8444 630H8335V433H8308V569Q8308 596 8289 613Q8270 630 8236 630H8123V611Q8091 617 8054 619Q8015 621 7972 621H7761Q7732 621 7717 607Q7702 593 7702 564V284H7898V253H7758Q7729 253 7716 241Q7702 229 7702 200V99H8095V383Q8095 412 8082 424Q8068 435 8039 435H7900V467H7985Q8011 467 8051 464Q8090 460 8123 453V97H8308V266H8335V97H8520ZM7785 649H8520V953Q8520 983 8503 1000Q8486 1016 8455 1016H7850Q7819 1016 7802 1000Q7785 983 7785 953ZM8317 860V805H7987V860Z"/></svg></h1>
 <p class="tag">소개 페이지</p>
-<h1>튜터 선발 및 시간표&nbsp;편성 프로그램</h1>
 <p class="lead">튜터 신청서와 시간표를 넣으면 자격 확인부터 분반 배정까지 자동으로 처리합니다.</p>
 </div></header>
 <main class="w">
 <section class="step">
-<h2><span class="no">1</span>엑셀 파일 2개 넣기</h2>
+<h2><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>엑셀 파일 2개 넣기</h2>
 <p>학생들이 낸 튜터 신청서와 해당 학기 시간표를 넣습니다.</p>
-<div class="shot"><div class="bar"><i></i><i></i><i></i><span>파일 넣기</span></div><div class="in two">
-<div class="drop">튜터 신청서<small>파일 선택됨</small></div><div class="drop">시간표 목록<small>파일 선택됨</small></div></div></div>
+<div class="shot"><div class="in two">
+<div class="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M15.500 4.700a3.600 3.600 0 0 1 0 6.600M18 14.600c2.200.8 3.500 2.700 3.500 5.400"/></svg>튜터 신청서<small>파일 선택됨</small></div><div class="drop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="16" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.500h.01M12 17.500h.01"/></svg>시간표 목록<small>파일 선택됨</small></div></div></div>
 </section>
 <section class="step">
-<h2><span class="no">2</span>선발 기준과 튜터 수 정하기</h2>
+<h2><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.600"/><circle cx="9" cy="16" r="2.600"/></svg></span>선발 기준과 튜터 수 정하기</h2>
 <p>최소 평점을 확인하고, 분반마다 필요한 튜터 수를 입력합니다.</p>
-<div class="shot"><div class="bar"><i></i><i></i><i></i><span>설정 확인</span></div><div class="in">
+<div class="shot"><div class="in">
 <p class="set"><span>학기 <b>2학기</b></span><span>최소 평점 <b class="box" style="text-align:center">3.6</b></span></p>
 <table><tr><th>분반</th><th>수업 시간</th><th>정원</th><th>튜터 수</th></tr>
 <tr><td>가</td><td>월 6-8</td><td>100명</td><td><span class="box">2</span></td></tr>
 <tr><td>나</td><td>수 2-4</td><td>100명</td><td><span class="box">2</span></td></tr></table></div></div>
 </section>
 <section class="step">
-<h2><span class="no">3</span>자동 배정 결과 확인하기</h2>
+<h2><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M7 9h7M7 13h4"/><circle cx="17" cy="15" r="3"/><path d="M15.300 17.500V21l1.700-1 1.700 1v-3.500"/></svg></span>자동 배정 결과 확인하기</h2>
 <p>과목 성적과 평점으로 자격을 확인하고, 평점이 높은 순서대로 근무할 수 있는 분반에 배정합니다. 확인이 필요한 학생은 따로 표시되어 담당자가 결정합니다.</p>
-<div class="shot"><div class="bar"><i></i><i></i><i></i><span>배정 결과</span></div><div class="in">
+<div class="shot"><div class="in">
 <table><tr><th>분반</th><th>학생</th><th>평점</th><th>결과</th></tr>
 <tr><td>가</td><td>학생 A</td><td>4.41</td><td><span class="b ok">배정</span></td></tr>
 <tr><td>가</td><td>학생 B</td><td>4.32</td><td><span class="b ok">배정</span></td></tr>
@@ -80,18 +97,21 @@ footer p{margin:0 0 4px}
 <tr><td>-</td><td>학생 E</td><td>4.10</td><td><span class="b wait">확인 필요</span></td></tr></table></div></div>
 </section>
 <section class="step">
-<h2><span class="no">4</span>엑셀로 저장하기</h2>
+<h2><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>엑셀로 저장하기</h2>
 <p>포기자가 생기면 그 학생을 제외하고 차순위 학생으로 다시 채울 수 있습니다.</p>
-<div class="shot"><div class="bar"><i></i><i></i><i></i><span>결과 저장</span></div><div class="in">
+<div class="shot"><div class="in">
 <div class="file"><b>XLSX</b><span>튜터 신청서 배정순위<small>신청자 전원의 순위와 분반별 차순위</small></span></div>
 <div class="file"><b>XLSX</b><span>튜터 시간표 확인<small>분반별로 배정된 튜터와 시간표</small></span></div></div></div>
 </section>
-<section class="safe">
+</main>
+<div class="end"><div class="w"><section class="safe">
+<svg class="ic lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
 <h2>학생 개인정보는 PC 밖으로 나가지 않습니다</h2>
 <ul><li>프로그램은 인터넷 없이 담당자 PC 안에서만 작동합니다.</li>
 <li>이 페이지는 소개용이라 파일을 넣거나 정보를 입력하는 기능이 없습니다.</li></ul>
-</section>
-</main>
-<footer><div class="w"><p>화면은 이해를 돕기 위해 간단히 다시 그린 예시이며, 학생 정보는 모두 가상입니다.</p><p>© 2026 C.E. Jung. All rights reserved</p></div></footer>
+</section></div>
+<footer><div class="w"><p>이해를 돕기 위한 예시 화면이며, 학생 정보는 가상입니다.</p><p>© 2026 C.E. Jung. All rights reserved</p></div></footer>
+<svg class="pc p3" viewBox="0 0 74 92" aria-hidden="true"><g transform="rotate(4 37 46)"><path d="M14 74v7q0 5 5 5h4q5 0 5-5v-7M46 74v7q0 5 5 5h4q5 0 5-5v-7"/><rect x="5" y="5" width="64" height="72" rx="19"/><rect x="13" y="13" width="48" height="36" rx="12"/><circle class="f" cx="25" cy="27" r="3.3"/><circle class="f" cx="49" cy="27" r="3.3"/><path class="n" d="M32 32q5 5 10 0"/><ellipse class="c" cx="17" cy="34" rx="4.4" ry="3"/><ellipse class="c" cx="57" cy="34" rx="4.4" ry="3"/><circle class="f" cx="18" cy="62" r="2.600"/><path class="n" d="M42 62h15"/></g></svg>
+</div>
 </body>
 </html>
