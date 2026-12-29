@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>튜터 선발 및 시간표 편성 프로그램 소개</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--ink:#1D3353;--sub:#506682;--line:#D3E2F1;--sky:#E3F1FD;--sky2:#BBDDF7;--blue:#2468B0;--soft:#F5FAFE;--peach:#FFE9DA;--ok:#1F7350;--okbg:#DFF3E8;--wait:#8A5210;--waitbg:#FFF0D6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:760px;margin:0 auto;padding-inline:20px}
+header{background:linear-gradient(180deg,#CDE7FB 0%,#E9F4FD 62%,#FFF1E6 100%);padding:44px 0 40px;text-align:center}
+.tag{display:inline-block;margin:0;font-size:12px;font-weight:600;color:var(--sub);background:rgba(255,255,255,.75);border-radius:99px;padding:3px 11px}
+h1{font:400 clamp(30px,8.4vw,46px)/1.22 Jua,"Pretendard Variable","Noto Sans KR",sans-serif;margin:14px 0 12px;text-wrap:balance}
+.lead{margin:0 auto;max-width:40em;font-size:17px;text-wrap:balance;color:#34506F}
+main{padding:36px 0 16px}
+h2{font-size:21px;line-height:1.35;margin:0 0 6px}
+.step{margin:0 0 44px}
+.step>p{margin:0 0 14px;color:var(--sub)}
+.no{color:var(--blue);margin-right:6px;font-variant-numeric:tabular-nums}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.bar{display:flex;gap:6px;align-items:center;background:var(--sky);padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--sub)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--sky2)}
+.bar span{margin-left:6px}
+.in{padding:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed #9CC6E8;border-radius:12px;background:#fff;text-align:center;padding:20px 8px;font-weight:700}
+.drop small{display:block;font-weight:500;color:var(--ok);margin-top:4px;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+th{background:var(--sky);font-weight:700}
+.box{display:inline-block;min-width:38px;border:1.5px solid #9CC6E8;border-radius:7px;background:#fff;font-weight:700}
+.b{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}.wait{color:var(--wait);background:var(--waitbg)}
+.set{margin:0 0 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.4}
+.file+.file{margin-top:10px}
+.file b{flex:none;background:var(--okbg);color:var(--ok);border-radius:7px;padding:5px 7px;font-size:12px}
+.file small{display:block;font-weight:500;color:var(--sub);font-size:13.5px}
+.safe{background:var(--peach);border-radius:16px;padding:22px 20px;margin:0 0 40px}
+.safe ul{margin:8px 0 0;padding-left:20px}.safe li+li{margin-top:5px}
+footer{border-top:1px solid var(--line);padding:20px 0 34px;text-align:center;font-size:13px;color:var(--sub)}
+footer p{margin:0 0 4px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<p class="tag">소개 페이지</p>
+<h1>튜터 선발 및 시간표&nbsp;편성 프로그램</h1>
+<p class="lead">튜터 신청서와 시간표를 넣으면 자격 확인부터 분반 배정까지 자동으로 처리합니다.</p>
+</div></header>
+<main class="w">
+<section class="step">
+<h2><span class="no">1</span>엑셀 파일 2개 넣기</h2>
+<p>학생들이 낸 튜터 신청서와 해당 학기 시간표를 넣습니다.</p>
+<div class="shot"><div class="bar"><i></i><i></i><i></i><span>파일 넣기</span></div><div class="in two">
+<div class="drop">튜터 신청서<small>파일 선택됨</small></div><div class="drop">시간표 목록<small>파일 선택됨</small></div></div></div>
+</section>
+<section class="step">
+<h2><span class="no">2</span>선발 기준과 튜터 수 정하기</h2>
+<p>최소 평점을 확인하고, 분반마다 필요한 튜터 수를 입력합니다.</p>
+<div class="shot"><div class="bar"><i></i><i></i><i></i><span>설정 확인</span></div><div class="in">
+<p class="set"><span>학기 <b>2학기</b></span><span>최소 평점 <b class="box" style="text-align:center">3.6</b></span></p>
+<table><tr><th>분반</th><th>수업 시간</th><th>정원</th><th>튜터 수</th></tr>
+<tr><td>가</td><td>월 6-8</td><td>100명</td><td><span class="box">2</span></td></tr>
+<tr><td>나</td><td>수 2-4</td><td>100명</td><td><span class="box">2</span></td></tr></table></div></div>
+</section>
+<section class="step">
+<h2><span class="no">3</span>자동 배정 결과 확인하기</h2>
+<p>과목 성적과 평점으로 자격을 확인하고, 평점이 높은 순서대로 근무할 수 있는 분반에 배정합니다. 확인이 필요한 학생은 따로 표시되어 담당자가 결정합니다.</p>
+<div class="shot"><div class="bar"><i></i><i></i><i></i><span>배정 결과</span></div><div class="in">
+<table><tr><th>분반</th><th>학생</th><th>평점</th><th>결과</th></tr>
+<tr><td>가</td><td>학생 A</td><td>4.41</td><td><span class="b ok">배정</span></td></tr>
+<tr><td>가</td><td>학생 B</td><td>4.32</td><td><span class="b ok">배정</span></td></tr>
+<tr><td>나</td><td>학생 C</td><td>4.25</td><td><span class="b ok">배정</span></td></tr>
+<tr><td>나</td><td>학생 D</td><td>4.18</td><td><span class="b ok">배정</span></td></tr>
+<tr><td>-</td><td>학생 E</td><td>4.10</td><td><span class="b wait">확인 필요</span></td></tr></table></div></div>
+</section>
+<section class="step">
+<h2><span class="no">4</span>엑셀로 저장하기</h2>
+<p>포기자가 생기면 그 학생을 제외하고 차순위 학생으로 다시 채울 수 있습니다.</p>
+<div class="shot"><div class="bar"><i></i><i></i><i></i><span>결과 저장</span></div><div class="in">
+<div class="file"><b>XLSX</b><span>튜터 신청서 배정순위<small>신청자 전원의 순위와 분반별 차순위</small></span></div>
+<div class="file"><b>XLSX</b><span>튜터 시간표 확인<small>분반별로 배정된 튜터와 시간표</small></span></div></div></div>
+</section>
+<section class="safe">
+<h2>학생 개인정보는 PC 밖으로 나가지 않습니다</h2>
+<ul><li>프로그램은 인터넷 없이 담당자 PC 안에서만 작동합니다.</li>
+<li>이 페이지는 소개용이라 파일을 넣거나 정보를 입력하는 기능이 없습니다.</li></ul>
+</section>
+</main>
+<footer><div class="w"><p>화면은 이해를 돕기 위해 간단히 다시 그린 예시이며, 학생 정보는 모두 가상입니다.</p><p>© 2026 C.E. Jung. All rights reserved</p></div></footer>
+</body>
+</html>
